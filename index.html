@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zeron.epin - Çekilişler</title>
+    <style>
+        /* CSS Başlangıcı */
+        :root {
+            --primary-color: #ff3366; /* Neon Pembe/Kırmızı */
+            --secondary-color: #33ccff; /* Neon Mavi */
+            --background-dark: #1a1a2e; /* Koyu Mavi-Mor Arkaplan */
+            --card-bg: #2c2c47;
+            --text-light: #ffffff;
+            --success-color: #4cd137;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--background-dark);
+            color: var(--text-light);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #10101d;
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 3px solid var(--primary-color);
+            margin-bottom: 30px;
+        }
+
+        #site-title {
+            font-size: 3.5em;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            /* Neon Efekti */
+            text-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--primary-color), 0 0 40px rgba(255, 51, 102, 0.5);
+            margin: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        /* Çekiliş Kartları Düzeni (hesap.com.tr tarzı) */
+        #cekilis-listesi {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .cekilis-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5), 0 0 10px var(--secondary-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #4f4f6b;
+        }
+
+        .cekilis-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.7), 0 0 25px var(--secondary-color);
+        }
+
+        .cekilis-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .card-content {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-content h3 {
+            color: var(--secondary-color);
+            margin-top: 0;
+            font-size: 1.5em;
+            border-bottom: 1px dashed #4f4f6b;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+
+        .card-content p {
+            font-size: 0.9em;
+            flex-grow: 1;
+        }
+
+        .time-info {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 10px 0;
+            text-align: center;
+            background: #20203a;
+            padding: 5px;
+            border-radius: 5px;
+        }
+
+        .action-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px solid #4f4f6b;
+        }
+
+        .katil-btn {
+            background-color: var(--success-color);
+            color: var(--background-dark);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        .katil-btn:hover:not(:disabled) {
+            background-color: #6eff58;
+            transform: scale(1.05);
+        }
+
+        .katil-btn:disabled {
+            background-color: #4f4f6b;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        /* Kazanan İlanı */
+        .winner-area {
+            padding: 15px;
+            text-align: center;
+            background-color: var(--success-color);
+            color: var(--background-dark);
+            font-weight: bold;
+            border-radius: 5px;
+            margin-top: 10px;
+            animation: pulse 1s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); box-shadow: 0 0 10px var(--success-color); }
+            to { transform: scale(1.02); box-shadow: 0 0 20px var(--success-color); }
+        }
+
+        /* Admin Paneli (Simülasyon) */
+        #admin-panel {
+            background-color: #3e2c47;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border: 2px dashed var(--primary-color);
+        }
+
+        #admin-panel h2 {
+            color: var(--primary-color);
+            text-align: center;
+        }
+        
+        .admin-action {
+            padding: 10px;
+            margin-top: 10px;
+            background-color: #4f3b5c;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-action button {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .admin-action button:hover {
+            background-color: #ff6699;
+        }
+
+        .alert-message {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #ff3366;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            display: none;
+            animation: fadeIn 0.5s, fadeOut 0.5s 2.5s forwards;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+
+        /* Mobil Uyum */
+        @media (max-width: 600px) {
+            #site-title {
+                font-size: 2.5em;
+            }
+            .container {
+                padding: 10px;
+            }
+        }
+        /* CSS Bitişi */
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 id="site-title">Zeron.epin</h1>
+        <p style="color: var(--secondary-color);">E-posta ile giriş zorunluluğu simülasyonu aktif.</p>
+    </header>
+
+    <div class="container">
+        
+        <div id="admin-panel">
+            <h2>🔐 YÖNETİCİ KONTROL PANELİ (seyhatd531@gmail.com)</h2>
+            <p style="text-align: center; color: #ccc; font-size: 0.85em;">Aşağıdaki çekilişler bittiğinde kazananı seçme yetkiniz olacaktır.</p>
+            
+            <div id="admin-actions">
+                <p style="color: #999; text-align: center;">Tebrikler, henüz kazananı seçilecek biten çekiliş yok.</p>
+            </div>
+        </div>
+
+        <h2 style="color: var(--secondary-color); border-bottom: 2px solid var(--secondary-color); padding-bottom: 10px;">Aktif Çekilişler</h2>
+        <div id="cekilis-listesi">
+            </div>
+    </div>
+    
+    <div id="custom-alert" class="alert-message"></div>
+
+    <script>
+        // JavaScript Başlangıcı
+
+        // SİMÜLASYON AYARLARI
+        const ADMIN_MAIL = "seyhatd531@gmail.com";
+        const IS_ADMIN_LOGGED_IN = true; // TRUE: Admin olarak giriş yapıldı. FALSE: Normal kullanıcı.
+        const LOGGED_IN_USER_MAIL = IS_ADMIN_LOGGED_IN ? ADMIN_MAIL : "normal_kullanici@deneme.com"; 
+        
+        // Çekiliş verileri: Bitiş tarihleri gelecekte olmalıdır.
+        // Date(Yıl, Ay-1, Gün, Saat, Dakika, Saniye)
+        const cekilisler = [
+            { 
+                id: 1, 
+                ad: "PUBG Mobile 600 UC Çekilişi (Popüler)", 
+                aciklama: "PUBG Mobile'da kullanabileceğiniz 600 Unknown Cash (UC) kazanma şansı. En çok katılım alan çekilişimiz!", 
+                resim: "https://via.placeholder.com/600x400/FF5733/FFFFFF?text=PUBG+600+UC",
+                // Şu andan 2 saat sonrasına ayarlandı (Test için kısa tutuldu)
+                bitisTarihi: new Date(Date.now() + 1000 * 60 * 60 * 2), 
+                katilimcilar: ["kullanici1@mail.com", "kullanici2@mail.com", ADMIN_MAIL, "test@mail.com"],
+                kazanan: null,
+                kazananIlanBitis: null 
+            },
+            { 
+                id: 2, 
+                ad: "S2G Epin 500 TL Hediye Çeki (S2G Modeli)", 
+                aciklama: "S2G E-pin mağazasında geçerli 500 TL hediye çeki. Tüm oyun epinlerinde geçerli!", 
+                resim: "https://via.placeholder.com/600x400/33FF57/000000?text=S2G+500TL+Epin",
+                // Şu andan 2 gün sonrasına ayarlandı
+                bitisTarihi: new Date(Date.now() + 1000 * 60 * 60 * 48), 
+                katilimcilar: ["userA@mail.com", "userB@mail.com"],
+                kazanan: null,
+                kazananIlanBitis: null 
+            },
+            { 
+                id: 3, 
+                ad: "Biten Çekiliş (Test Amaçlı)", 
+                aciklama: "Bu çekilişin süresi doldu. Admin paneline bakın.", 
+                resim: "https://via.placeholder.com/600x400/3357FF/FFFFFF?text=Biten+Cekilis",
+                // Şu andan 1 gün öncesine ayarlandı
+                bitisTarihi: new Date(Date.now() - 1000 * 60 * 60 * 24), 
+                katilimcilar: ["eski1@mail.com", "eski2@mail.com"],
+                kazanan: null,
+                kazananIlanBitis: null 
+            }
+        ];
+
+        // Custom Alert Gösterme Fonksiyonu
+        function showAlert(message) {
+            const alertElement = document.getElementById('custom-alert');
+            alertElement.textContent = message;
+            alertElement.style.display = 'block';
+            
+            // Animasyon tekrar çalışsın diye sınıfı kaldırıp ekle
+            alertElement.classList.remove('fadeIn');
+            void alertElement.offsetWidth; // Reflow zorla
+            alertElement.classList.add('fadeIn');
+
+            setTimeout(() => {
+                alertElement.style.display = 'none';
+            }, 3000);
+        }
+
+        // Çekiliş Kartlarını Oluşturma ve Güncelleme Fonksiyonu
+        function renderCekilisler() {
+            const listContainer = document.getElementById('cekilis-listesi');
+            const adminActionsContainer = document.getElementById('admin-actions');
+            listContainer.innerHTML = '';
+            adminActionsContainer.innerHTML = '';
+            let adminActionFound = false;
+
+            cekilisler.forEach(cekilis => {
+                const now = new Date();
+                const timeLeft = cekilis.bitisTarihi - now;
+                const isFinished = timeLeft <= 0;
+                
+                let timeInfoContent;
+                let isWinnerAnnounced = cekilis.kazanan && cekilis.kazananIlanBitis > now;
+
+                if (isWinnerAnnounced) {
+                    // 24 saat kuralı gereği kazanan ilan ediliyorsa
+                    timeInfoContent = `
+                        <div class="winner-area">
+                            🏆 KAZANAN: **${cekilis.kazanan}** 🏆
+                        </div>
+                    `;
+                } else if (cekilis.kazanan && cekilis.kazananIlanBitis <= now) {
+                    // İlan süresi dolmuşsa
+                    timeInfoContent = `
+                        <div class="time-info" style="background-color: #3e2c47; color: #aaa;">
+                            Çekiliş Sona Erdi (İlan Süresi Bitti)
+                        </div>
+                    `;
+                } else if (isFinished) {
+                    // Süre dolmuş ama kazanan henüz seçilmemişse
+                    timeInfoContent = `
+                        <div class="time-info" style="background-color: #ff3333; color: white;">
+                            Çekiliş Sona Erdi! Admini Bekliyor.
+                        </div>
+                    `;
+                } else {
+                    // Aktif Geri Sayım
+                    timeInfoContent = `
+                        <div class="time-info" id="countdown-${cekilis.id}">
+                            Kalan Süre: --
+                        </div>
+                    `;
+                }
+
+                // KART HTML YAPISI
+                const cardHtml = `
+                    <div class="cekilis-card" data-id="${cekilis.id}">
+                        <img src="${cekilis.resim}" alt="${cekilis.ad}" class="cekilis-image">
+                        <div class="card-content">
+                            <h3>${cekilis.ad}</h3>
+                            <p>${cekilis.aciklama}</p>
+                            
+                            ${timeInfoContent}
+                            
+                            <div class="action-area">
+                                <span>Katılımcı: ${cekilis.katilimcilar.length}</span>
+                                <button class="katil-btn" data-id="${cekilis.id}" ${isFinished || isWinnerAnnounced || cekilis.kazanan == "(Kazanan İlanı Sona Erdi)" ? 'disabled' : ''}>
+                                    ${cekilis.katilimcilar.includes(LOGGED_IN_USER_MAIL) ? 'Zaten Katıldın' : 'Katıl'}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                listContainer.insertAdjacentHTML('beforeend', cardHtml);
+
+                // ADMIN PANELİ İŞLEVİ: Süre dolmuş VE kazanan seçilmemişse
+                if (IS_ADMIN_LOGGED_IN && isFinished && !cekilis.kazanan) {
+                    const adminActionHtml = `
+                        <div class="admin-action">
+                            <span>**${cekilis.ad}** - Çekiliş Bitti (${cekilis.katilimcilar.length} Katılımcı)</span>
+                            <button onclick="cekimYap(${cekilis.id})">Kazananı Seç ve İlan Et</button>
+                        </div>
+                    `;
+                    adminActionsContainer.insertAdjacentHTML('beforeend', adminActionHtml);
+                    adminActionFound = true;
+                }
+            });
+
+            // Admin panelinde iş yoksa varsayılan mesajı göster
+            if (IS_ADMIN_LOGGED_IN && !adminActionFound) {
+                 adminActionsContainer.innerHTML = '<p style="color: #999; text-align: center;">Tebrikler, henüz kazananı seçilecek biten çekiliş yok.</p>';
+            }
+            
+            // Sadece aktif çekilişler için geri sayımı başlat
+            startCountdowns();
+            
+            // "Katıl" butonlarına olay dinleyici ekle
+            document.querySelectorAll('.katil-btn').forEach(button => {
+                button.addEventListener('click', handleKatilClick);
+            });
+        }
+
+        // Geri Sayım İşlevi
+        function startCountdowns() {
+            cekilisler.filter(c => c.bitisTarihi > new Date()).forEach(cekilis => {
+                const countdownElement = document.getElementById(`countdown-${cekilis.id}`);
+                if (countdownElement) {
+                    const interval = setInterval(() => {
+                        const now = new Date();
+                        const timeLeft = cekilis.bitisTarihi - now;
+
+                        if (timeLeft <= 0) {
+                            clearInterval(interval);
+                            // Süre dolduğunda Admin panelini güncellemek için yeniden render
+                            renderCekilisler(); 
+                            return;
+                        }
+
+                        const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+                        const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                        const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+                        const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+
+                        countdownElement.innerHTML = `Kalan Süre: **${days}G ${hours}S ${minutes}D ${seconds}S**`;
+                    }, 1000);
+                }
+            });
+        }
+        
+        // Katıl Butonuna Tıklama İşlevi
+        function handleKatilClick(event) {
+            if (!LOGGED_IN_USER_MAIL) {
+                showAlert("Katılmak için e-posta ile giriş yapmalısınız (Simülasyon).");
+                return;
+            }
+            if (LOGGED_IN_USER_MAIL === ADMIN_MAIL) {
+                showAlert("Admin hesabı çekilişlere katılamaz (Simülasyon Kuralı).");
+                return;
+            }
+
+            const cekilisId = parseInt(event.target.getAttribute('data-id'));
+            const cekilis = cekilisler.find(c => c.id === cekilisId);
+
+            if (cekilis && !cekilis.katilimcilar.includes(LOGGED_IN_USER_MAIL)) {
+                cekilis.katilimcilar.push(LOGGED_IN_USER_MAIL);
+                showAlert(`Başarıyla katıldınız! ${cekilis.ad}`);
+                renderCekilisler(); // Kartları güncelleyerek "Zaten Katıldın" yazsın
+            } else if (cekilis && cekilis.katilimcilar.includes(LOGGED_IN_USER_MAIL)) {
+                showAlert("Bu çekilişe zaten katılmışsınız.");
+            }
+        }
+        
+        // ADMIN: Kazananı Seçme İşlevi
+        window.cekimYap = function(cekilisId) { // Global erişim için window'a ekleniyor
+            if (!IS_ADMIN_LOGGED_IN) {
+                showAlert("Yetkiniz yok.");
+                return;
+            }
+
+            const cekilis = cekilisler.find(c => c.id === cekilisId);
+            if (!cekilis) return;
+
+            if (cekilis.katilimcilar.length === 0) {
+                showAlert(`Çekilişe (${cekilis.ad}) katılan yok.`);
+                cekilis.kazanan = "(Katılımcı yok)";
+                cekilis.kazananIlanBitis = new Date(Date.now() + 1000 * 60 * 60 * 24); 
+                renderCekilisler();
+                return;
+            }
+            
+            // Random Kazananı Seçme
+            const randomIndex = Math.floor(Math.random() * cekilis.katilimcilar.length);
+            const winner = cekilis.katilimcilar[randomIndex];
+
+            cekilis.kazanan = winner;
+            // 24 saat boyunca ekranda kalacak
+            cekilis.kazananIlanBitis = new Date(Date.now() + 1000 * 60 * 60 * 24); 
+            
+            showAlert(`🎉 KAZANAN: ${winner} (${cekilis.ad})`);
+            
+            renderCekilisler(); // Sayfayı güncelleyerek kazananı ilan et
+            
+            // 24 saat sonra kazanan bilgisini kaldırma (24 saatlik süre dolduğunda)
+            setTimeout(() => {
+                cekilis.kazanan = "(Kazanan İlanı Sona Erdi)";
+                renderCekilisler();
+            }, 1000 * 60 * 60 * 24 + 1000); // 24 saat + 1 saniye
+        }
+
+        // Admin panelinin görünürlüğünü ayarla
+        document.getElementById('admin-panel').style.display = IS_ADMIN_LOGGED_IN ? 'block' : 'none';
+
+        // Sayfa yüklendiğinde çekilişleri oluştur
+        renderCekilisler();
+
+        // JavaScript Bitişi
+    </script>
+</body>
+</html>
